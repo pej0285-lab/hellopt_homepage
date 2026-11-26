@@ -4,7 +4,7 @@ const content = document.getElementById('lesson-content');
 const title = document.getElementById('lesson-title');
 const day2Toggle = document.getElementById('day-2-toggle');
 const day2Menu = document.getElementById('day-2-apps');
-const day3Menu = document.getElementById('day-3-apps');
+const dayMenus = document.querySelectorAll('[data-lesson-day]');
 const books = {
   2: { file: './2일차/index.html', apps: {
     word: 'Word-Copilot', powerpoint: 'PowerPoint-Copilot', excel: 'Excel-Copilot',
@@ -13,6 +13,16 @@ const books = {
     workspace: 'workspace', projects: 'projects', researcher: 'researcher',
     analyst: 'analyst', outlook: 'outlook', teams: 'teams',
   }, defaultApp: 'workspace' },
+  4: {
+    file: './4일차/index.html',
+    apps: {
+      'agent-builder': 'agent-builder', 'agent-instructions': 'agent-instructions',
+      sharepoint: 'sharepoint', onedrive: 'onedrive',
+    },
+    defaultApp: 'agent-builder',
+    course: 'MS-4019',
+    title: '에이전트를 사용하여 일상적인 비즈니스 프로세스 변환',
+  },
 };
 let currentLoad = 0;
 
@@ -36,15 +46,15 @@ async function loadBook(day, book) {
 
 async function showLesson() {
   const [route, requestedApp] = location.hash.split('/');
-  const day = route === '#day-3' ? '3' : '2';
+  const requestedDay = route.startsWith('#day-') ? route.slice(5) : '';
+  const day = Object.hasOwn(books, requestedDay) ? requestedDay : '2';
   const book = books[day];
   const app = Object.hasOwn(book.apps, requestedApp) ? requestedApp : book.defaultApp;
   const load = ++currentLoad;
 
   day2Toggle.classList.toggle('active', day === '2');
   day2Toggle.setAttribute('aria-expanded', String(day === '2'));
-  day2Menu.hidden = day !== '2';
-  day3Menu.hidden = day !== '3';
+  dayMenus.forEach(menu => { menu.hidden = menu.dataset.lessonDay !== day; });
   let appName;
   document.querySelectorAll('[data-app]').forEach(link => {
     if (link.closest('ul').dataset.lessonDay === day && link.dataset.app === app) {
@@ -54,9 +64,11 @@ async function showLesson() {
       link.removeAttribute('aria-current');
     }
   });
-  document.querySelector('[data-day="3"]').classList.toggle('active', day === '3');
-  document.getElementById('lesson-meta').textContent = `시즌0 · ${day}일차 · AB-730`;
-  title.textContent = 'M365 Copilot을 활용한 비즈니스 워크플로우 혁신';
+  document.querySelectorAll('[data-day]').forEach(link => {
+    link.classList.toggle('active', link.dataset.day === day);
+  });
+  document.getElementById('lesson-meta').textContent = `시즌0 · ${day}일차 · ${book.course ?? 'AB-730'}`;
+  title.textContent = book.title ?? 'M365 Copilot을 활용한 비즈니스 워크플로우 혁신';
   document.getElementById('lesson-label').textContent = `${appName} · 실습 프롬프트북`;
   document.title = `${day}일차 | 시즌0 | 월간 박은진`;
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -84,7 +96,7 @@ async function showLesson() {
 }
 
 day2Toggle.addEventListener('click', () => {
-  if (location.hash.split('/')[0] === '#day-3') {
+  if (!day2Toggle.classList.contains('active')) {
     location.hash = '#day-2/word';
     return;
   }

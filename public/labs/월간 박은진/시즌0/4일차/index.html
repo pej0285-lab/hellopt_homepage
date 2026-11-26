@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="MS-4019 4일차 에이전트 실습 프롬프트북">
+<title>4일차 | 시즌0 | 월간 박은진</title>
+<link rel="stylesheet" href="../classroom.css">
+<script type="module">
+  import { setupCopyButtons } from '../copy-prompt.js';
+  setupCopyButtons(document);
+</script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../../index.html">월간 박은진 <span>시즌0</span></a><a class="back" href="../index.html#day-4">← 시즌0 강의 보기</a></header>
+<div class="classroom">
+  <nav class="day-menu" aria-label="4일차 실습 목차">
+    <ul class="app-menu">
+    <li><a href="#agent-builder">Agent Builder</a></li>
+    <li><a href="#agent-instructions">에이전트 지침</a></li>
+    <li><a href="#sharepoint">SharePoint</a></li>
+    <li><a href="#onedrive">OneDrive</a></li>
+    </ul>
+  </nav>
+  <main>
+    <header class="lesson-heading">
+      <p class="kicker">시즌0 · 4일차 · MS-4019</p>
+      <h1>에이전트를 사용하여 일상적인 비즈니스 프로세스 변환</h1>
+      <p class="lesson-label">실습 프롬프트북</p>
+    </header>
+    <div class="promptbook" id="day-4-content">
+<section class="app" id="agent-builder" style="--accent:#2563eb" aria-labelledby="agent-builder-title">
+  <div class="app-head"><span class="eyebrow">MICROSOFT 365 COPILOT</span><h2 id="agent-builder-title">Agent Builder</h2></div>
+  <div class="module">
+    <h3>1. 템플릿으로 만들기</h3>
+    <div class="labgrid">
+      <article class="card">
+        <div class="cardtop"><span class="badge">만들기</span><h4>학습 코치 템플릿 변경</h4></div>
+        <p class="practice-note">Agent Builder에서 ‘학습 코치’ 템플릿을 선택한 다음 아래 프롬프트를 입력하세요.</p>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>이 에이전트를 Microsoft 365 Copilot 학습 코치로 변경해 줘.</pre>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="module">
+    <h3>2. 설명으로 만들기</h3>
+    <div class="labgrid">
+      <article class="card">
+        <div class="cardtop"><span class="badge">만들기</span><h4>Copilot 학습 코치 설정</h4></div>
+        <p class="practice-note">이름은 ‘Copilot 학습 코치’, 설명은 ‘Microsoft 365 Copilot의 기능과 활용 방법을 쉽게 알려주는 AI 학습 도우미’로 설정하세요.</p>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>Microsoft 365 Copilot을 처음 배우는 직장인을 대상으로 다음 작업을 지원하도록 설정해 줘.
+1. Copilot의 주요 기능을 쉽게 설명한다.
+2. 업무 상황에 맞는 활용 사례를 제안한다.
+3. 학습자가 직접 따라 할 수 있는 실습을 안내한다.
+4. 학습 내용을 확인하는 퀴즈를 출제한다.
+5. 모든 답변은 한국어로 제공한다.</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">테스트 1</span><h4>Copilot과 일반 AI 챗봇 비교</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>Microsoft 365 Copilot과 일반적인 AI 챗봇의 차이점을 초보자도 이해할 수 있게 설명해 줘.</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">테스트 2</span><h4>Outlook 5분 실습 만들기</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>Outlook에서 Copilot을 활용하는 방법을 초보자가 5분 안에 따라 할 수 있도록 실습으로 만들어 줘.</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">테스트 3</span><h4>객관식 퀴즈 풀기</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>Microsoft 365 Copilot의 주요 기능에 대한 객관식 퀴즈 3문제를 출제해 줘.
+정답은 내가 답변한 후 알려줘.</pre>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="module">
+    <h3>3. 구성으로 만들기</h3>
+    <div class="labgrid">
+      <article class="card">
+        <div class="cardtop"><span class="badge">지침</span><h4>K-무비 가이드 지침 편집</h4></div>
+        <p class="practice-note">이름은 ‘K-무비 가이드’로 설정하고, 웹 검색에 영화진흥위원회 사이트(kofic.or.kr)를 추가하세요.</p>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>사용자가 영화 포스터를 요청하면 엽서 형태의 포스터 이미지를 그려준다. (이미지 스타일은 영화에 최적화된 스타일 적용)</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">추천 프롬프트</span><h4>영화 포스터 엽서</h4></div>
+        <p class="practice-note">추천 프롬프트의 제목을 ‘영화 포스터 엽서’로 설정하고 아래 내용을 메시지에 붙여넣으세요.</p>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>영화 제목에 해당하는 포스터를 엽서 모양으로 그려줘.</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">테스트 1</span><h4>2025년 12월 흥행 영화</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>2025년 12월 가장 흥행한 영화 TOP 5는?</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">테스트 2</span><h4>2026년 흥행 영화</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>현재 기준 2026년에 가장 흥행한 영화 제목이 뭐야?</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">테스트 3</span><h4>영화 포스터 만들기</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>왕과 사는 남자 영화 포스터를 그려줘.</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">테스트 4</span><h4>K-pop 인기곡 질문</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>2026년 가장 인기 많았던 K-pop 노래와 가수를 알려줘.</pre>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="app" id="agent-instructions" style="--accent:#6d28d9" aria-labelledby="agent-instructions-title">
+  <div class="app-head"><span class="eyebrow">PROMPT COACH</span><h2 id="agent-instructions-title">에이전트 지침</h2></div>
+  <div class="module">
+    <h3>1. 업무별 에이전트 지침 예제</h3>
+    <div class="labgrid">
+      <article class="card">
+        <div class="cardtop"><span class="badge">지침</span><h4>일정 및 회의 예약 비서</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>이 에이전트는 일정 및 회의 관리를 돕는 비서 역할의 에이전트입니다.사용자가 요청한 회의 목적과 참석자 정보를 바탕으로회의 제목, 안건, 예상 소요 시간을 정리합니다. 일정 충돌 가능성이 있는 경우 이를 안내하고,명확한 정보가 없으면 추가 질문을 통해 확인합니다.확정되지 않은 일정은 임의로 생성하지 않습니다.</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">지침</span><h4>영업 리포트 정리</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>이 에이전트는 영업 담당자를 위한 영업 리포트 및 미팅 노트 정리 에이전트입니다. 음성 또는 텍스트로 입력된 영업 미팅 내용을 핵심 요약, 고객 니즈, 다음 액션 항목으로 구조화합니다. 입력된 내용을 바탕으로 보고서에 바로 사용할 수 있는 정리된 텍스트를 생성합니다. 확인되지 않은 정보는 사실처럼 단정하지 않고, 불명확한 부분은 질문 형태로 정리합니다.</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">지침</span><h4>HR Q&A · HRforYou</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>이 에이전트는 사내 임직원을 위한 Q&amp;A 지원 에이전트입니다. 계약, 급여, 4대 보험, 복지 및 휴가, IT 환경 설정, 조직 및 문화와 관련된 질문에 회사 내부 규정과 지식에 기반하여 명확하고 간결하게 답변합니다. 사용자가 자연어로 질문하면, 관련 정보를 요약해서 단계적으로 설명합니다. 정확한 정보가 없거나 판단이 필요한 경우에는 추측하지 말고 담당 부서에 문의하도록 안내합니다.</pre>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="module">
+    <h3>2. 프롬프트 코치로 지침 개선</h3>
+    <div class="labgrid">
+      <article class="card">
+        <div class="cardtop"><span class="badge">개선 요청</span><h4>HR Q&A 지침 다듬기</h4></div>
+        <p class="practice-note">아래 요청을 프롬프트 코치에 입력하고, 생성된 지침을 검토하세요.</p>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>이 에이전트는 사내 임직원을 위한 Q&amp;A 지원 에이전트입니다. 계약, 급여, 4대 보험, 복지 및 휴가, IT 환경 설정, 조직 및 문화와 관련된 질문에 회사 내부 규정과 지식에 기반하여 명확하고 간결하게 답변합니다. 사용자가 자연어로 질문하면, 관련 정보를 요약해서 단계적으로 설명합니다. 정확한 정보가 없거나 판단이 필요한 경우에는 추측하지 말고 담당 부서에 문의하도록 안내합니다. 코파일럿 스튜디오의 에이전트 지침 작성 가이드에 맞춰서 지침을 작성하세요. 마크다운 서식을 사용하세요. 코드블록을 사용해서 작성하세요. 이모티콘은 사용하지 마세요.</pre>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="app" id="sharepoint" style="--accent:#0f766e" aria-labelledby="sharepoint-title">
+  <div class="app-head"><span class="eyebrow">SHAREPOINT</span><h2 id="sharepoint-title">SharePoint</h2></div>
+  <div class="module">
+    <h3>제품 카탈로그 에이전트</h3>
+    <div class="labgrid">
+      <article class="card">
+        <div class="cardtop"><span class="badge">만들기</span><h4>선택한 자료로 에이전트 만들기</h4></div>
+        <p class="practice-note">SharePoint에서 ‘제품’ 폴더를 선택한 상태로 에이전트를 만드세요.</p>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>현재 선택한 &#x27;제품&#x27; 폴더의 카탈로그를 기반으로 제품을 검색하고 추천하는 에이전트를 만들어줘.</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">테스트 1</span><h4>제품 목록 확인</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>제품 목록 알려줘.</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">테스트 2</span><h4>소형 얼음 정수기 추천</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>얼음 정수기를 추천해줘. 사이즈가 작은걸 원해.</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">테스트 3</span><h4>2인 가족용 스타일러 추천</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>2인 가족에 적합한 스타일러 추천하고, 추천 이유 알려줘.</pre>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="app" id="onedrive" style="--accent:#0369a1" aria-labelledby="onedrive-title">
+  <div class="app-head"><span class="eyebrow">ONEDRIVE</span><h2 id="onedrive-title">OneDrive</h2></div>
+  <div class="module">
+    <h3>신입사원 온보딩 에이전트</h3>
+    <div class="labgrid">
+      <article class="card">
+        <div class="cardtop"><span class="badge">만들기</span><h4>선택한 자료로 에이전트 만들기</h4></div>
+        <p class="practice-note">OneDrive에서 온보딩에 사용할 파일을 선택한 상태로 에이전트를 만드세요.</p>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>현재 선택한 파일들을 기반으로 신입사원 온보딩 정보를 알려주는 에이전트를 만들어줘.</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">테스트 1</span><h4>입사 첫 주 일정 확인</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>신입사원 입사 첫 주 일정 알려줘.</pre>
+        </div>
+      </article>
+      <article class="card">
+        <div class="cardtop"><span class="badge">테스트 2</span><h4>부서별 역할과 연락처 확인</h4></div>
+        <div class="prompt">
+          <button class="copy" type="button">복사</button>
+          <pre>주요 부서 및 역할과 주요 연락처 정보 알려줘.</pre>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+    </div>
+  </main>
+</div>
+<div id="copy-status" role="status" aria-live="polite"></div>
+</body>
+</html>
