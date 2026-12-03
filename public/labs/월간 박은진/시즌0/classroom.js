@@ -23,6 +23,16 @@ const books = {
     course: 'MS-4019',
     title: '에이전트를 사용하여 일상적인 비즈니스 프로세스 변환',
   },
+  5: {
+    file: './5일차/index.html',
+    apps: {
+      'copy-agent': 'copy-agent', 'create-agent': 'create-agent',
+      knowledge: 'knowledge', 'test-agent': 'test-agent', 'weather-tool': 'weather-tool',
+    },
+    defaultApp: 'copy-agent',
+    course: 'Copilot Studio',
+    title: 'Copilot Studio로 나만의 업무 도우미 만들기',
+  },
 };
 let currentLoad = 0;
 
